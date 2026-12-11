@@ -1,0 +1,17 @@
+# Publica os sites no proxy de entrada do servidor (o mesmo do Tramitai e do site
+# do escritório: pasta /root/proxy, rede docker "proxy"). HTTPS automático.
+# O setup.sh ativa isto sozinho via COMPOSE_FILE no .env.
+services:
+  web:
+    networks:
+      default:
+      proxy:
+    labels:
+      caddy: ${DOMINIO:-restauradosnacruz.com}, www.${DOMINIO:-restauradosnacruz.com}, store.${DOMINIO:-restauradosnacruz.com}, galeria.${DOMINIO:-restauradosnacruz.com}, painel.${DOMINIO:-restauradosnacruz.com}
+      caddy.reverse_proxy: "{{upstreams 80}}"
+      caddy.request_body.max_size: 200MB
+
+networks:
+  proxy:
+    external: true
+    name: proxy

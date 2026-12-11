@@ -1,0 +1,57 @@
+# Restaurados na Cruz — site, store, galeria e painel.
+# Primeira vez: ./setup.sh (gera o .env, sobe tudo e cria o usuário master).
+# Atualizar:    ./atualizar.sh
+services:
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_DOMINIO: ${DOMINIO:-restauradosnacruz.com}
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8090}:80"
+    volumes:
+      - media:/srv/media:ro
+      - static:/srv/static:ro
+    depends_on:
+      - api
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-restaurados}
+      DB_USER: ${DB_USER:-restaurados}
+      DOMINIO_RAIZ: ${DOMINIO:-restauradosnacruz.com}
+    volumes:
+      - media:/data/media
+      - static:/data/static
+      - deepface:/data/deepface
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-restaurados}
+      POSTGRES_USER: ${DB_USER:-restaurados}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?rode ./setup.sh para gerar o .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:     # banco de dados (pedidos, produtos, eventos, usuários)
+  media:      # fotos dos eventos e dos produtos
+  static:     # arquivos do /admin do Django
+  deepface:   # pesos do modelo de reconhecimento facial (baixados na 1ª indexação)

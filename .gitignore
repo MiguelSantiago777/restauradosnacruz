@@ -10,3 +10,4 @@ backend/staticfiles/
 .env
 .claude/
 *.log
+backups/

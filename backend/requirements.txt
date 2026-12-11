@@ -8,4 +8,4 @@ gunicorn>=22.0
 # Reconhecimento facial (Python 3.9 a 3.11)
 deepface>=0.0.93
 tf-keras>=2.16.0
-numpy>=1.26.0,<2.0.0
+numpy>=1.26.0

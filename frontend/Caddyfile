@@ -1,0 +1,46 @@
+# Servidor interno do site. O HTTPS fica com o proxy de entrada do servidor
+# (deploy/proxy) — aqui é só HTTP na porta 80 do container.
+{
+	admin off
+	auto_https off
+	servers {
+		# o proxy de entrada está na rede docker: confia no X-Forwarded-Proto (https) que ele manda
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode zstd gzip
+	request_body {
+		max_size 200MB
+	}
+
+	@django path /api/* /admin /admin/*
+	handle @django {
+		reverse_proxy api:8000 {
+			transport http {
+				read_timeout 5m
+			}
+		}
+	}
+
+	handle_path /media/* {
+		root * /srv/media
+		header Cache-Control "public, max-age=604800"
+		header Access-Control-Allow-Origin *
+		file_server
+	}
+
+	handle_path /static/* {
+		root * /srv/static
+		file_server
+	}
+
+	handle {
+		root * /srv/site
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+}

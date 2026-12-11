@@ -21,11 +21,18 @@ export default function Header({ atual, links = [], extra = null, claro = false 
   }, [])
 
   useEffect(() => {
+    document.documentElement.style.overflow = aberto ? 'hidden' : ''
     document.body.style.overflow = aberto ? 'hidden' : ''
+    if (!aberto) return
+    const esc = (e) => e.key === 'Escape' && setAberto(false)
+    const largo = () => window.innerWidth > 960 && setAberto(false)
+    window.addEventListener('keydown', esc)
+    window.addEventListener('resize', largo)
+    return () => { window.removeEventListener('keydown', esc); window.removeEventListener('resize', largo) }
   }, [aberto])
 
   return (
-    <header className={`topo ${rolou ? 'topo--solido' : ''} ${claro ? 'topo--claro' : ''}`}>
+    <header className={`topo ${rolou ? 'topo--solido' : ''} ${aberto ? 'topo--aberto' : ''} ${claro ? 'topo--claro' : ''}`}>
       <div className="topo__inner">
         <a className="topo__logo" href={urlDo('home')} aria-label="Restaurados na Cruz — início">
           <img src="/brand/logo.png" alt="Restaurados na Cruz" />
@@ -42,7 +49,7 @@ export default function Header({ atual, links = [], extra = null, claro = false 
           <ul className="topo__sites">
             {SITES.map((s) => (
               <li key={s.id}>
-                <a href={urlDo(s.id)} aria-current={s.id === atual ? 'page' : undefined}>{s.rotulo}</a>
+                <a href={urlDo(s.id)} onClick={() => setAberto(false)} aria-current={s.id === atual ? 'page' : undefined}>{s.rotulo}</a>
               </li>
             ))}
             <li>
@@ -55,7 +62,7 @@ export default function Header({ atual, links = [], extra = null, claro = false 
 
         <div className="topo__acoes">
           {extra}
-          <button className="topo__menu" aria-label="Abrir menu" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
+          <button className="topo__menu" aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
             <span /><span />
           </button>
         </div>

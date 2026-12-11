@@ -1,0 +1,30 @@
+# Proxy de entrada do servidor: o ÚNICO serviço que usa as portas 80/443.
+# Não pertence a nenhum projeto. Cada site entra na rede "proxy" e declara
+# o próprio domínio com labels; o HTTPS (Let's Encrypt) é automático.
+#
+# Instalação (uma vez):
+#   docker network create proxy
+#   cp -r deploy/proxy /root/proxy && cd /root/proxy && docker compose up -d
+services:
+  caddy:
+    image: lucaslorentz/caddy-docker-proxy:2.13-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      CADDY_INGRESS_NETWORKS: proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - caddy_data:/data
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: proxy
+
+volumes:
+  caddy_data:

@@ -59,9 +59,12 @@ function ListaEventos() {
               <Link key={ev.slug} to={`/evento/${ev.slug}`} className={`evento-card ${i === 0 ? 'evento-card--grande' : ''}`}>
                 {ev.capa ? <img src={ev.capa} alt="" loading="lazy" /> : <div className="evento-card__sem-capa"><img src="/brand/marca.png" alt="" /></div>}
                 <div className="evento-card__info">
-                  <p>{dataLonga(ev.data)}{ev.total_fotos != null && ` · ${ev.total_fotos} fotos`}</p>
+                  <p className="evento-card__meta">
+                    <span>{dataLonga(ev.data)}</span>
+                    {ev.total_fotos != null && <span>{ev.total_fotos} fotos</span>}
+                  </p>
                   <h2>{ev.nome}</h2>
-                  <span>Ver fotos →</span>
+                  <span className="evento-card__ver">Ver fotos <b aria-hidden="true">→</b></span>
                 </div>
               </Link>
             ))}

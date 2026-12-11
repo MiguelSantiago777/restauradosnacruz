@@ -101,14 +101,14 @@
 /* ---------- Portais (store / galeria) ---------- */
 .portais { background: var(--carvao); padding: clamp(72px, 10vw, 120px) 0; }
 .portais__grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.portal { position: relative; display: flex; flex-direction: column; min-height: 380px; padding: 44px; overflow: hidden; border: 1px solid rgba(243,238,229,.1); background: var(--preto); transition: border-color .4s, transform .5s var(--ease); isolation: isolate; }
+.portal { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-height: 380px; padding: 44px; overflow: hidden; border: 1px solid rgba(243,238,229,.1); background: var(--preto); transition: border-color .4s, transform .5s var(--ease); isolation: isolate; }
 .portal::before { content: ''; position: absolute; inset: 0; z-index: -1; transition: transform 1s var(--ease), opacity .6s; }
 .portal--store::before { background: radial-gradient(circle at 85% 20%, rgba(184,149,90,.28), transparent 55%); }
 .portal--galeria::before { background: linear-gradient(rgba(10,10,10,.55), rgba(10,10,10,.85)), var(--fundo) center 35% / cover; filter: grayscale(1); }
 .portal:hover { border-color: rgba(243,238,229,.35); transform: translateY(-4px); }
 .portal:hover::before { transform: scale(1.06); }
 .portal__dominio { font: 400 13px/1 var(--maquina); letter-spacing: .12em; color: rgba(243,238,229,.6); }
-.portal h3 { font-size: clamp(48px, 6.2vw, 92px); margin-top: auto; }
+.portal h3 { font-size: min(92px, calc((100cqi - 88px) / 5.1)); line-height: .95; margin-top: auto; white-space: nowrap; }
 .portal p { margin-top: 16px; color: rgba(243,238,229,.75); max-width: 420px; }
 .portal__ir { margin-top: 28px; font: 700 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--marfim); }
 
@@ -126,6 +126,7 @@
   .momentos__faixa { grid-template-columns: 1fr 1fr; }
   .portais__grade { grid-template-columns: 1fr; }
   .portal { min-height: 300px; padding: 32px; }
+  .portal h3 { font-size: min(92px, calc((100cqi - 64px) / 5.1)); }
 }
 @media (max-width: 680px) {
   .hero__fotos { grid-template-columns: 1fr 1fr; }

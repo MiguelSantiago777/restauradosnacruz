@@ -66,11 +66,17 @@ Se o DeepFace não estiver instalado, a API continua no ar e a galeria mostra as
 
 ## Deploy
 
-1. DNS: registros A para `@`, `www`, `store`, `galeria`, `painel` e `api` apontando para o servidor.
-2. Frontend: `cd frontend && npm run build` (com `VITE_API_URL=https://api.restauradosnacruz.com`).
-3. Backend: Postgres + `gunicorn core.wsgi -b 127.0.0.1:8000`, `python manage.py collectstatic`.
-   No `.env`: `DEBUG=False`, `SECRET_KEY` nova, `ALLOWED_HOSTS=api.restauradosnacruz.com`.
-4. Nginx: veja `deploy/nginx.conf`. HTTPS com `certbot --nginx`.
+Docker (Postgres + Django/gunicorn + Caddy) atrás do proxy de entrada do servidor.
+**Passo a passo completo em [DEPLOY.md](DEPLOY.md)**. Resumo:
+
+```bash
+git clone https://github.com/MiguelSantiago777/restauradosnacruz.git && cd restauradosnacruz
+./setup.sh      # gera .env (SECRET_KEY, senha do banco), sobe tudo, cria o usuário master
+./atualizar.sh  # depois de cada git push
+./backup.sh     # banco + fotos
+```
+
+`deploy/nginx.conf` fica como alternativa para um servidor sem Docker.
 
 ## Painel — API
 

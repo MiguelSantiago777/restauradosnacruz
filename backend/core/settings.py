@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -7,15 +8,18 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-troque-em-producao")
 DEBUG = os.getenv("DEBUG", "True") == "True"
+SECRET_KEY = os.getenv("SECRET_KEY") or ("dev-secret-key-so-para-desenvolvimento" if DEBUG else "")
+if not SECRET_KEY:
+    raise RuntimeError("Defina SECRET_KEY no .env (o setup.sh gera uma automaticamente).")
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "*").split(",") if h.strip()]
 
 # Domínio raiz: restauradosnacruz.com, store.restauradosnacruz.com, galeria.restauradosnacruz.com
 # A API fica em api.restauradosnacruz.com e aceita chamadas dos três subdomínios.
 DOMINIO_RAIZ = os.getenv("DOMINIO_RAIZ", "restauradosnacruz.com")
+_DOMINIO_RE = re.escape(DOMINIO_RAIZ)
 CORS_ALLOWED_ORIGIN_REGEXES = [
-    rf"^https://([a-z0-9-]+\.)?{DOMINIO_RAIZ.replace('.', r'\.')}$",
+    rf"^https://([a-z0-9-]+\.)?{_DOMINIO_RE}$",
     r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$",
 ]
 CSRF_TRUSTED_ORIGINS = [f"https://{DOMINIO_RAIZ}", f"https://*.{DOMINIO_RAIZ}"]
@@ -68,27 +72,42 @@ TEMPLATES = [
 WSGI_APPLICATION = "core.wsgi.application"
 
 # --------------------------------------------------------------------
-# Banco de dados: SQLite por padrão (desenvolvimento).
-# Para usar Postgres, defina as variáveis no .env e troque o bloco abaixo.
+# Banco de dados: Postgres quando DB_HOST estiver definido (servidor/Docker);
+# sem ele, SQLite local (desenvolvimento).
 # --------------------------------------------------------------------
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+if os.getenv("DB_HOST"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME", "restaurados"),
+            "USER": os.getenv("DB_USER", "restaurados"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+        }
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
-# Exemplo Postgres (descomente e configure o .env para usar):
-# DATABASES = {
-#     "default": {
-#         "ENGINE": "django.db.backends.postgresql",
-#         "NAME": os.getenv("DB_NAME", "galeria_db"),
-#         "USER": os.getenv("DB_USER", "postgres"),
-#         "PASSWORD": os.getenv("DB_PASSWORD", ""),
-#         "HOST": os.getenv("DB_HOST", "localhost"),
-#         "PORT": os.getenv("DB_PORT", "5432"),
-#     }
-# }
+# Atrás de proxy (Caddy): confia no protocolo/host repassados, para links de foto saírem em https
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": os.getenv("LOG_LEVEL", "INFO")},
+}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -103,10 +122,10 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = Path(os.getenv("STATIC_ROOT", BASE_DIR / "staticfiles"))
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", BASE_DIR / "media"))
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
