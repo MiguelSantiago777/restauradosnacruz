@@ -1,0 +1,11 @@
+Django>=5.0,<6.0
+django-cors-headers>=4.3
+Pillow>=10.0.0
+python-dotenv>=1.0.0
+psycopg2-binary>=2.9.9
+gunicorn>=22.0
+
+# Reconhecimento facial (Python 3.9 a 3.11)
+deepface>=0.0.93
+tf-keras>=2.16.0
+numpy>=1.26.0,<2.0.0

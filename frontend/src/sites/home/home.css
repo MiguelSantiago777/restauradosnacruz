@@ -1,0 +1,149 @@
+/* Página principal — inspirada no "Sobre nós" do Colo de Deus */
+:root { --cinza-escuro: #1f2937; --papel: #f4f4f2; }
+.rotulo--escuro { color: var(--cinza-escuro); }
+
+/* ---------- Hero: três fotos + título gigante largo ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--preto); }
+.hero__fotos { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.hero__foto { position: relative; overflow: hidden; }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(.62); transform: scale(1.12); animation: entrar-foto 2.2s var(--ease) forwards; animation-delay: calc(var(--i) * 160ms); opacity: 0; }
+@keyframes entrar-foto { to { transform: scale(1); opacity: 1; } }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(10,10,10,.65) 0%, rgba(10,10,10,.1) 35%, rgba(10,10,10,.35) 60%, rgba(10,10,10,.95) 100%); }
+.hero__conteudo { position: relative; z-index: 2; padding: calc(var(--topo-h) + 40px) 0 clamp(72px, 10vh, 120px); }
+.hero .selo { border-color: rgba(243,238,229,.45); }
+.hero__conteudo.container { width: min(1360px, 100% - 40px); }
+/* "RESTAURADOS" ocupa ~9,9em: o tamanho acompanha a largura útil e nunca passa dela */
+.hero__titulo { margin: 28px 0 0; font-size: min(calc((100vw - 64px) / 11.2), 124px); color: #fff; white-space: nowrap; }
+.hero__linha { display: block; overflow: hidden; padding: 0 .06em .04em; margin: 0 -.06em; }
+.hero__linha > span { display: inline-block; transform: translateY(105%); animation: subir 1.2s var(--ease) forwards; animation-delay: calc(350ms + var(--i) * 140ms); }
+.hero__linha:nth-child(2) > span { -webkit-text-stroke: 2px #fff; color: transparent; }
+@keyframes subir { to { transform: none; } }
+.hero__verso { margin-top: 32px; max-width: 640px; font: 400 clamp(14px, 1.3vw, 17px)/1.9 var(--maquina); letter-spacing: .14em; color: rgba(255,255,255,.86); opacity: 0; animation: aparecer 1s 1s forwards; }
+.hero__verso span { font: 400 1.5em/1 var(--condensada); letter-spacing: .02em; margin-left: 8px; color: #fff; }
+@keyframes aparecer { to { opacity: 1; } }
+.hero__rolar { position: absolute; right: clamp(24px, 4vw, 56px); bottom: 40px; z-index: 2; width: 26px; height: 42px; border: 1px solid rgba(243,238,229,.45); border-radius: 20px; }
+.hero__rolar span { position: absolute; left: 50%; top: 9px; width: 2px; height: 8px; margin-left: -1px; background: var(--marfim); border-radius: 2px; animation: rolar 2s infinite; }
+@keyframes rolar { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Quem somos ---------- */
+.quem { background: #fff; color: var(--cinza-escuro); padding-bottom: 0; }
+.quem__cabeca { max-width: 980px; margin-bottom: 64px; }
+.quem__complemento { margin-top: 22px; font: 400 clamp(16px, 1.7vw, 22px)/1.7 var(--maquina); letter-spacing: .14em; color: #4b5563; }
+.quem__colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.quem__colunas > p { font-size: 15.5px; line-height: 1.9; color: #4b5563; text-align: justify; hyphens: auto; }
+.pilares { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+.pilares li { display: grid; grid-template-columns: 44px 1fr; gap: 4px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
+.pilar__num { font: 400 26px/1 var(--condensada); color: var(--cinza-escuro); }
+.pilares h3 { font: 700 12.5px/1.6 var(--sans); letter-spacing: .32em; text-transform: uppercase; }
+.pilares p { font-size: 14.5px; line-height: 1.7; color: #6b7280; margin-top: 4px; }
+.quem__foto { margin-top: clamp(64px, 8vw, 112px); }
+.quem__foto img { width: 100%; height: clamp(320px, 62vw, 820px); object-fit: cover; object-position: 50% 35%; }
+
+/* ---------- Divisor com título espaçado (estilo Colo) ---------- */
+.divisor { display: flex; align-items: center; gap: 28px; margin-bottom: clamp(40px, 5vw, 64px); }
+.divisor::before, .divisor::after { content: ''; flex: 1; height: 3px; background: var(--cinza-escuro); }
+.divisor span { font: 700 14px/1.5 var(--sans); letter-spacing: .4rem; text-transform: uppercase; color: var(--cinza-escuro); text-align: center; }
+
+/* ---------- Palavra fundante ---------- */
+.palavra { background: var(--papel); color: var(--cinza-escuro); }
+.palavra__bloco { display: grid; grid-template-columns: auto 1fr; align-items: stretch; }
+.palavra__ref { margin: 0; display: flex; flex-direction: column; justify-content: center; padding-right: clamp(10px, 1.4vw, 20px); color: #111; text-transform: uppercase; }
+.palavra__livro { font: 400 clamp(96px, 14vw, 210px)/.8 var(--condensada); letter-spacing: -.01em; }
+.palavra__vers { font: 400 clamp(38px, 5.2vw, 78px)/.9 var(--condensada); letter-spacing: -.01em; margin-top: .08em; }
+.palavra__faixa { margin: 0; background: #111; color: #fff; display: flex; align-items: center; padding: clamp(28px, 4vw, 56px) clamp(24px, 4.4vw, 72px); }
+.palavra__faixa p { font: 400 clamp(15px, 1.55vw, 21px)/2.1 var(--maquina); letter-spacing: .26em; }
+.marca { position: relative; white-space: nowrap; }
+.marca--sublinhado { white-space: normal; }
+.rabisco { position: absolute; pointer-events: none; overflow: visible; }
+.rabisco path { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease) .5s; }
+.rabisco--circulo { left: -18%; top: -38%; width: 136%; height: 176%; }
+.rabisco--circulo path { stroke-width: 2; }
+.rabisco--sublinhado { left: 0; bottom: -2px; width: 100%; height: 8px; }
+.rabisco--sublinhado path { stroke-width: 1.6; }
+.visivel .rabisco path { stroke-dashoffset: 0; }
+
+/* ---------- Baluartes ---------- */
+.baluartes { background: #fff; color: var(--cinza-escuro); }
+.santos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+.santo { width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; display: flex; flex-direction: column; gap: 14px; }
+.santo__img {
+  position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cor);
+  background-image: radial-gradient(circle at 20% 120%, rgba(255,255,255,.35) 0 18%, transparent 19%), repeating-linear-gradient(135deg, rgba(0,0,0,.12) 0 2px, transparent 2px 14px);
+}
+.santo__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; transition: filter .6s, mix-blend-mode .6s, transform .9s var(--ease); }
+.santo:hover .santo__img img, .santo:focus-visible .santo__img img { filter: none; mix-blend-mode: normal; transform: scale(1.04); }
+.santo__nome { font: 700 16px/1.5 var(--sans); letter-spacing: .4rem; text-transform: uppercase; }
+.santo__mais { margin-top: -10px; font: 400 13px/1.5 var(--maquina); letter-spacing: .12em; color: #6b7280; }
+.santo__mais::after { content: '  →'; opacity: 0; transition: opacity .3s; }
+.santo:hover .santo__mais::after { opacity: 1; }
+
+.santo-modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 24px; animation: aparecer-m .3s ease; }
+@keyframes aparecer-m { from { opacity: 0; } }
+.santo-modal__caixa { position: relative; width: min(940px, 100%); max-height: calc(100svh - 48px); overflow: auto; display: grid; grid-template-columns: .9fr 1.1fr; background: #fff; color: var(--cinza-escuro); border-radius: 2px; animation: subir-m .45s var(--ease); }
+@keyframes subir-m { from { transform: translateY(24px); opacity: 0; } }
+.santo-modal__img { background: var(--cor); min-height: 420px; }
+.santo-modal__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.santo-modal__corpo { padding: 48px 44px; }
+.santo-modal__corpo h3 { font-size: clamp(30px, 3.4vw, 44px); color: #111; }
+.santo-modal__titulo { margin-top: 10px; font: 400 15px/1.5 var(--maquina); letter-spacing: .14em; color: #6b7280; }
+.santo-modal__texto { margin-top: 24px; font-size: 16px; line-height: 1.85; color: #4b5563; }
+.santo-modal__frase { margin-top: 28px; padding: 20px 22px; background: #111; color: #fff; font: 400 15px/1.8 var(--maquina); letter-spacing: .14em; border-left: 6px solid var(--cor); }
+.santo-modal__fechar { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(0,0,0,.08); font-size: 24px; line-height: 1; color: #111; }
+
+/* ---------- Faixa de momentos ---------- */
+.momentos { background: var(--preto); }
+.momentos__faixa { display: grid; grid-template-columns: repeat(4, 1fr); }
+.momento { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; }
+.momento img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) brightness(.8); transition: filter .7s, transform 1.2s var(--ease); }
+.momento:hover img { filter: none; transform: scale(1.04); }
+.momento figcaption { position: absolute; left: 20px; bottom: 18px; font: 700 11.5px/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+
+/* ---------- Portais (store / galeria) ---------- */
+.portais { background: var(--carvao); padding: clamp(72px, 10vw, 120px) 0; }
+.portais__grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.portal { position: relative; display: flex; flex-direction: column; min-height: 380px; padding: 44px; overflow: hidden; border: 1px solid rgba(243,238,229,.1); background: var(--preto); transition: border-color .4s, transform .5s var(--ease); isolation: isolate; }
+.portal::before { content: ''; position: absolute; inset: 0; z-index: -1; transition: transform 1s var(--ease), opacity .6s; }
+.portal--store::before { background: radial-gradient(circle at 85% 20%, rgba(184,149,90,.28), transparent 55%); }
+.portal--galeria::before { background: linear-gradient(rgba(10,10,10,.55), rgba(10,10,10,.85)), var(--fundo) center 35% / cover; filter: grayscale(1); }
+.portal:hover { border-color: rgba(243,238,229,.35); transform: translateY(-4px); }
+.portal:hover::before { transform: scale(1.06); }
+.portal__dominio { font: 400 13px/1 var(--maquina); letter-spacing: .12em; color: rgba(243,238,229,.6); }
+.portal h3 { font-size: clamp(48px, 6.2vw, 92px); margin-top: auto; }
+.portal p { margin-top: 16px; color: rgba(243,238,229,.75); max-width: 420px; }
+.portal__ir { margin-top: 28px; font: 700 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--marfim); }
+
+/* ---------- Participe ---------- */
+.participe { text-align: center; background: var(--preto); }
+.participe__inner { display: flex; flex-direction: column; align-items: center; }
+.participe__marca { width: 84px; margin-bottom: 36px; }
+.participe p { margin: 24px 0 40px; max-width: 580px; font: 400 15px/1.9 var(--maquina); letter-spacing: .1em; color: rgba(243,238,229,.75); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .quem__colunas { grid-template-columns: 1fr 1fr; }
+  .pilares { grid-column: 1 / -1; }
+  .santos { grid-template-columns: 1fr 1fr; }
+  .momentos__faixa { grid-template-columns: 1fr 1fr; }
+  .portais__grade { grid-template-columns: 1fr; }
+  .portal { min-height: 300px; padding: 32px; }
+}
+@media (max-width: 680px) {
+  .hero__fotos { grid-template-columns: 1fr 1fr; }
+  .hero__foto:nth-child(3) { display: none; }
+  .hero__linha:nth-child(2) > span { -webkit-text-stroke-width: 1.2px; }
+  .quem__colunas { grid-template-columns: 1fr; gap: 20px; }
+  .quem__colunas > p { text-align: left; }
+  .divisor { gap: 14px; }
+  .divisor span { font-size: 12px; letter-spacing: .26rem; }
+  .palavra__bloco { grid-template-columns: 1fr; }
+  .palavra__ref { flex-direction: row; align-items: flex-end; gap: 10px; padding: 0 0 14px; }
+  .palavra__livro { font-size: 104px; }
+  .palavra__vers { font-size: 46px; margin: 0 0 4px; }
+  .palavra__faixa p { letter-spacing: .14em; line-height: 2; }
+  .santos { grid-template-columns: 1fr; }
+  .santo__nome { font-size: 14px; letter-spacing: .3rem; }
+  .santo-modal { padding: 0; align-items: end; }
+  .santo-modal__caixa { grid-template-columns: 1fr; max-height: 94svh; }
+  .santo-modal__img { min-height: 0; aspect-ratio: 16 / 11; }
+  .santo-modal__corpo { padding: 28px 24px 36px; }
+}
