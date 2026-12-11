@@ -7,9 +7,9 @@ services:
       default:
       proxy:
     labels:
-      caddy: ${DOMINIO:-restauradosnacruz.com}, www.${DOMINIO:-restauradosnacruz.com}, store.${DOMINIO:-restauradosnacruz.com}, galeria.${DOMINIO:-restauradosnacruz.com}, painel.${DOMINIO:-restauradosnacruz.com}
+      caddy: ${DOMINIO:-restauradosnacruz.com}, www.${DOMINIO:-restauradosnacruz.com}, store.${DOMINIO:-restauradosnacruz.com}, galeria.${DOMINIO:-restauradosnacruz.com}, painel.${DOMINIO:-restauradosnacruz.com}, formacoes.${DOMINIO:-restauradosnacruz.com}
       caddy.reverse_proxy: "{{upstreams 80}}"
-      caddy.request_body.max_size: 200MB
+      caddy.request_body.max_size: 4GB
 
 networks:
   proxy:

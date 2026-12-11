@@ -7,6 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     DEEPFACE_HOME=/data/deepface \
     MEDIA_ROOT=/data/media \
+    PRIVATE_ROOT=/data/privado \
+    FILE_UPLOAD_TEMP_DIR=/data/privado/.envios \
     STATIC_ROOT=/data/static \
     TF_CPP_MIN_LOG_LEVEL=2
 

@@ -12,6 +12,7 @@ urlpatterns = [
     path("api/galeria/", include("galeria.urls")),
     path("api/loja/", include("loja.urls")),
     path("api/painel/", include("painel.urls")),
+    path("api/formacoes/", include("formacoes.urls")),
 ]
 
 if settings.DEBUG:

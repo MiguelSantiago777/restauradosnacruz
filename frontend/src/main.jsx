@@ -9,6 +9,7 @@ const apps = {
   store: lazy(() => import('./sites/store/Store')),
   galeria: lazy(() => import('./sites/galeria/Galeria')),
   painel: lazy(() => import('./sites/painel/Painel')),
+  formacoes: lazy(() => import('./sites/formacoes/Formacoes')),
 }
 
 const { site, basename } = detectarSite()

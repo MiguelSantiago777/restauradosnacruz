@@ -39,3 +39,31 @@ export function paraForm(obj) {
 export const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 export const dataCurta = (iso) => new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })
 export const dataHora = (iso) => new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+
+/** Upload com barra de progresso (vídeos grandes). onProgresso recebe 0–1. */
+export function enviar(caminho, form, onProgresso = () => {}) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', `${BASE}/api/painel${caminho}`)
+    const t = sessao.token()
+    if (t) xhr.setRequestHeader('Authorization', `Token ${t}`)
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgresso(e.loaded / e.total)
+    xhr.onload = () => {
+      let dados = null
+      try { dados = JSON.parse(xhr.responseText) } catch { /* sem corpo */ }
+      if (xhr.status === 401) { sessao.sair(); aoExpirar() }
+      if (xhr.status === 413) return reject(new Error('Arquivo grande demais para o servidor.'))
+      if (xhr.status >= 200 && xhr.status < 300) resolve(dados)
+      else reject(new Error(dados?.erro || 'Falha no envio. Tente de novo.'))
+    }
+    xhr.onerror = () => reject(new Error('A conexão caiu durante o envio. Tente de novo.'))
+    xhr.send(form)
+  })
+}
+
+export const tamanho = (b) => {
+  if (!b) return ''
+  const u = ['B', 'KB', 'MB', 'GB']; let i = 0
+  while (b >= 1024 && i < u.length - 1) { b /= 1024; i++ }
+  return `${b.toLocaleString('pt-BR', { maximumFractionDigits: i > 1 ? 1 : 0 })} ${u[i]}`
+}

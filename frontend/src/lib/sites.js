@@ -2,11 +2,12 @@
 //   restauradosnacruz.com          → site de apresentação
 //   store.restauradosnacruz.com    → store
 //   galeria.restauradosnacruz.com  → galeria com busca por rosto
-//   painel.restauradosnacruz.com   → painel da equipe (store, pedidos, eventos e fotos)
+//   painel.restauradosnacruz.com   → painel da equipe (store, pedidos, eventos, fotos, formações)
+//   formacoes.restauradosnacruz.com → área de membros (formações em vídeo e materiais)
 // Localmente funciona por subdomínio (store.localhost:5173) ou por caminho (localhost:5173/store).
 
 export const DOMINIO = import.meta.env.VITE_DOMINIO || 'restauradosnacruz.com'
-const SUBSITES = ['store', 'galeria', 'painel']
+const SUBSITES = ['store', 'galeria', 'painel', 'formacoes']
 
 function subdominioAtual() {
   const partes = window.location.hostname.split('.')
@@ -17,7 +18,7 @@ function subdominioAtual() {
 export function detectarSite() {
   const sub = subdominioAtual()
   if (sub) return { site: sub, basename: '/' }
-  const m = window.location.pathname.match(/^\/(store|galeria|painel)(\/|$)/)
+  const m = window.location.pathname.match(/^\/(store|galeria|painel|formacoes)(\/|$)/)
   if (m) return { site: m[1], basename: `/${m[1]}` }
   return { site: 'home', basename: '/' }
 }

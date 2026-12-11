@@ -37,7 +37,7 @@
 .pilares h3 { font: 700 12.5px/1.6 var(--sans); letter-spacing: .32em; text-transform: uppercase; }
 .pilares p { font-size: 14.5px; line-height: 1.7; color: #6b7280; margin-top: 4px; }
 .quem__foto { margin-top: clamp(64px, 8vw, 112px); }
-.quem__foto img { width: 100%; height: clamp(320px, 62vw, 820px); object-fit: cover; object-position: 50% 35%; }
+.quem__foto img { width: 100%; height: clamp(320px, 56vw, 760px); object-fit: cover; object-position: 50% 40%; }
 
 /* ---------- Divisor com título espaçado (estilo Colo) ---------- */
 .divisor { display: flex; align-items: center; gap: 28px; margin-bottom: clamp(40px, 5vw, 64px); }

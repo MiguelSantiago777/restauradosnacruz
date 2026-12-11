@@ -51,6 +51,7 @@ else
   DOMINIO=$(perguntar "Domínio principal" "restauradosnacruz.com")
   WHATS=$(perguntar "WhatsApp que recebe os pedidos da store (só números, com 55 + DDD)" "5500000000000")
   PORTA=$(perguntar "Porta local do site (teste por IP:porta)" "8090")
+  SENHA_MEMBROS=$(perguntar "Senha inicial dos membros da área de formações (Enter = uma aleatória por pessoa)" "")
   IP=$(curl -fsS --max-time 5 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo "")
 
   umask 077
@@ -62,8 +63,10 @@ WEB_PORT=${PORTA}
 # Django
 DEBUG=False
 SECRET_KEY=$(aleatorio 64)
-ALLOWED_HOSTS=${DOMINIO},www.${DOMINIO},store.${DOMINIO},galeria.${DOMINIO},painel.${DOMINIO},localhost,127.0.0.1${IP:+,${IP}}
+ALLOWED_HOSTS=${DOMINIO},www.${DOMINIO},store.${DOMINIO},galeria.${DOMINIO},painel.${DOMINIO},formacoes.${DOMINIO},localhost,127.0.0.1${IP:+,${IP}}
 WHATSAPP_LOJA=${WHATS}
+# senha inicial de quem a equipe cadastra; o membro troca no primeiro acesso
+SENHA_PADRAO_MEMBROS=${SENHA_MEMBROS}
 
 # Banco (Postgres no container "db")
 DB_NAME=restaurados
@@ -85,7 +88,7 @@ if docker network inspect proxy >/dev/null 2>&1; then
     echo "COMPOSE_FILE=docker-compose.yml:compose.proxy.yml" >> .env
   fi
   export COMPOSE_FILE=docker-compose.yml:compose.proxy.yml
-  ok "Rede 'proxy' encontrada: ${DOMINIO}, store., galeria. e painel. vão ganhar HTTPS sozinhos"
+  ok "Rede 'proxy' encontrada: ${DOMINIO}, store., galeria., painel. e formacoes. vão ganhar HTTPS sozinhos"
 else
   aviso "Rede 'proxy' não existe neste servidor. O site sobe só em http://IP:${WEB_PORT}."
   aviso "Para os domínios com HTTPS, veja a seção 'Proxy de entrada' em DEPLOY.md e rode o setup de novo."
@@ -139,6 +142,7 @@ if [ "${COMPOSE_FILE:-}" = "docker-compose.yml:compose.proxy.yml" ]; then
   echo "    https://store.${DOMINIO}"
   echo "    https://galeria.${DOMINIO}"
   echo "    https://painel.${DOMINIO}   ← entre com o usuário master"
+  echo "    https://formacoes.${DOMINIO}"
 fi
 echo
 echo "  Atualizar depois de um git push:  ./atualizar.sh"

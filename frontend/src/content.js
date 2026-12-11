@@ -97,3 +97,5 @@ export const momentos = [
 ]
 
 export const fotoGrupo = '/fotos/grupo.jpg'
+// foto grande entre "Nossa missão" e a Palavra fundante
+export const fotoMissao = '/fotos/comunidade.jpg'

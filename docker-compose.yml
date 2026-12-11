@@ -1,4 +1,4 @@
-# Restaurados na Cruz — site, store, galeria e painel.
+# Restaurados na Cruz — site, store, galeria, painel e formações.
 # Primeira vez: ./setup.sh (gera o .env, sobe tudo e cria o usuário master).
 # Atualizar:    ./atualizar.sh
 services:
@@ -13,6 +13,7 @@ services:
     volumes:
       - media:/srv/media:ro
       - static:/srv/static:ro
+      - privado:/srv/privado:ro
     depends_on:
       - api
 
@@ -25,8 +26,10 @@ services:
       DB_NAME: ${DB_NAME:-restaurados}
       DB_USER: ${DB_USER:-restaurados}
       DOMINIO_RAIZ: ${DOMINIO:-restauradosnacruz.com}
+      ARQUIVOS_VIA_PROXY: "True"
     volumes:
       - media:/data/media
+      - privado:/data/privado
       - static:/data/static
       - deepface:/data/deepface
     expose:
@@ -53,5 +56,6 @@ services:
 volumes:
   pgdata:     # banco de dados (pedidos, produtos, eventos, usuários)
   media:      # fotos dos eventos e dos produtos
+  privado:    # vídeos e materiais das formações (só membros logados acessam)
   static:     # arquivos do /admin do Django
   deepface:   # pesos do modelo de reconhecimento facial (baixados na 1ª indexação)

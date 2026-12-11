@@ -3,7 +3,7 @@ import Header, { IconeInsta } from '../../components/Header'
 import Footer from '../../components/Footer'
 import Reveal from '../../components/Reveal'
 import { DOMINIO, urlDo } from '../../lib/sites'
-import { contatos, fotoGrupo, hero, momentos, palavra, participe, quemSomos, santos } from '../../content'
+import { contatos, fotoGrupo, fotoMissao, hero, momentos, palavra, participe, quemSomos, santos } from '../../content'
 import './home.css'
 
 const ancoras = [
@@ -78,7 +78,7 @@ function QuemSomos() {
         </div>
       </div>
       <Reveal className="quem__foto">
-        <img src={fotoGrupo} alt="Membros da comunidade Restaurados na Cruz reunidos na igreja" loading="lazy" />
+        <img src={fotoMissao} alt="Membros da comunidade Restaurados na Cruz reunidos" loading="lazy" />
       </Reveal>
     </section>
   )

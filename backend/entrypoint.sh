@@ -2,6 +2,10 @@
 # Sobe a API: aplica migrações, junta os estáticos do admin e inicia o gunicorn.
 set -e
 
+# pasta temporária dos uploads grandes no mesmo volume dos vídeos (mover = instantâneo)
+mkdir -p "${FILE_UPLOAD_TEMP_DIR:-/tmp}"
+find "${FILE_UPLOAD_TEMP_DIR:-/tmp}" -maxdepth 1 -type f -mmin +720 -delete 2>/dev/null || true
+
 python manage.py migrate --noinput
 python manage.py collectstatic --noinput >/dev/null
 

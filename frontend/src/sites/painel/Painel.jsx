@@ -6,6 +6,8 @@ import Resumo from './Resumo'
 import Pedidos from './Pedidos'
 import Produtos from './Produtos'
 import { EventoDetalhe, Eventos } from './Eventos'
+import { FormacaoDetalhe, FormacoesLista } from './FormacoesPainel'
+import Membros from './Membros'
 import './painel.css'
 
 /* ------------------------------------------------------------------ avisos */
@@ -74,7 +76,7 @@ function Login({ onEntrar }) {
       <form className="p-login__caixa" onSubmit={entrar}>
         <img src="/brand/logo.png" alt="Restaurados na Cruz" className="p-login__logo" />
         <h1 className="larga">Painel</h1>
-        <p className="p-sub">Área da equipe: store, pedidos e galeria.</p>
+        <p className="p-sub">Área da equipe: store, galeria e formações.</p>
         <label className="p-campo">Usuário
           <input autoFocus required autoComplete="username" value={form.usuario} onChange={(e) => setForm({ ...form, usuario: e.target.value })} />
         </label>
@@ -94,6 +96,8 @@ const MENU = [
   { to: '/pedidos', rotulo: 'Pedidos', icone: 'M6 7h12l-1 13H7L6 7Zm3 0V5a3 3 0 0 1 6 0v2' },
   { to: '/produtos', rotulo: 'Produtos', icone: 'M8 4 4 7l2 3 2-1v11h8V9l2 1 2-3-4-3c-.5 1.7-2 3-4 3S8.5 5.7 8 4Z' },
   { to: '/eventos', rotulo: 'Eventos e fotos', icone: 'M4 7h3l2-2h6l2 2h3v12H4V7Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z' },
+  { to: '/formacoes', rotulo: 'Formações', icone: 'M3 8l9-4 9 4-9 4-9-4Zm4 2v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5M21 8v6' },
+  { to: '/membros', rotulo: 'Membros', icone: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.8 3 5.5' },
 ]
 
 function Layout({ usuario, onSair }) {
@@ -117,6 +121,7 @@ function Layout({ usuario, onSair }) {
           <a href={urlDo('home')} target="_blank" rel="noreferrer">Ver site ↗</a>
           <a href={urlDo('store')} target="_blank" rel="noreferrer">Ver store ↗</a>
           <a href={urlDo('galeria')} target="_blank" rel="noreferrer">Ver galeria ↗</a>
+          <a href={urlDo('formacoes')} target="_blank" rel="noreferrer">Ver formações ↗</a>
         </div>
         <div className="p-usuario">
           <span className="p-usuario__avatar">{usuario.nome.slice(0, 1).toUpperCase()}</span>
@@ -131,6 +136,9 @@ function Layout({ usuario, onSair }) {
           <Route path="/produtos" element={<Produtos />} />
           <Route path="/eventos" element={<Eventos />} />
           <Route path="/eventos/:id" element={<EventoDetalhe />} />
+          <Route path="/formacoes" element={<FormacoesLista />} />
+          <Route path="/formacoes/:id" element={<FormacaoDetalhe />} />
+          <Route path="/membros" element={<Membros />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

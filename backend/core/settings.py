@@ -22,6 +22,8 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
     rf"^https://([a-z0-9-]+\.)?{_DOMINIO_RE}$",
     r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$",
 ]
+# qualquer subdomínio do domínio raiz (store., galeria., painel., formacoes., …)
+ALLOWED_HOSTS += [DOMINIO_RAIZ, f".{DOMINIO_RAIZ}"]
 CSRF_TRUSTED_ORIGINS = [f"https://{DOMINIO_RAIZ}", f"https://*.{DOMINIO_RAIZ}"]
 
 # Loja: pedidos são fechados pelo WhatsApp da comunidade (só números, com DDI e DDD)
@@ -38,6 +40,7 @@ INSTALLED_APPS = [
     "galeria",
     "loja",
     "painel",
+    "formacoes",
 ]
 
 MIDDLEWARE = [
@@ -127,8 +130,18 @@ STATIC_ROOT = Path(os.getenv("STATIC_ROOT", BASE_DIR / "staticfiles"))
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", BASE_DIR / "media"))
 
+# Vídeos e materiais das formações: fora do /media público, só por link assinado
+PRIVATE_ROOT = Path(os.getenv("PRIVATE_ROOT", BASE_DIR / "privado"))
+# Em produção o Caddy entrega os arquivos privados (X-Accel-Redirect); no desenvolvimento, o Django
+ARQUIVOS_VIA_PROXY = os.getenv("ARQUIVOS_VIA_PROXY", "False") == "True"
+# Senha inicial de quem a equipe cadastra (fica só no .env). Vazio = uma senha aleatória por pessoa.
+# Em qualquer caso o membro é obrigado a criar a própria senha no primeiro acesso.
+SENHA_PADRAO_MEMBROS = os.getenv("SENHA_PADRAO_MEMBROS", "").strip()
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Uploads maiores (fotos de evento / selfies / zips em lote)
-DATA_UPLOAD_MAX_MEMORY_SIZE = 200 * 1024 * 1024
-FILE_UPLOAD_MAX_MEMORY_SIZE = 200 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = 20 * 1024 * 1024
+# arquivos acima de 10 MB (vídeos!) vão direto para disco temporário em vez da memória
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
+FILE_UPLOAD_TEMP_DIR = os.getenv("FILE_UPLOAD_TEMP_DIR") or None

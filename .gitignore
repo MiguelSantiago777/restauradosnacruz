@@ -11,3 +11,4 @@ backend/staticfiles/
 .claude/
 *.log
 backups/
+backend/privado/

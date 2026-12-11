@@ -12,14 +12,28 @@
 :80 {
 	encode zstd gzip
 	request_body {
-		max_size 200MB
+		# vídeos das formações podem ter alguns GB
+		max_size 4GB
 	}
 
 	@django path /api/* /admin /admin/*
 	handle @django {
 		reverse_proxy api:8000 {
 			transport http {
-				read_timeout 5m
+				read_timeout 30m
+				write_timeout 30m
+			}
+			# Vídeos e PDFs das formações: o Django confere o link assinado e responde
+			# com X-Accel-Redirect; quem entrega o arquivo (com suporte a "pular" no vídeo) é o Caddy.
+			@privado header X-Accel-Redirect *
+			handle_response @privado {
+				root * /srv/privado
+				rewrite * {rp.header.X-Accel-Redirect}
+				method * GET
+				copy_response_headers {
+					include Content-Disposition Cache-Control
+				}
+				file_server
 			}
 		}
 	}

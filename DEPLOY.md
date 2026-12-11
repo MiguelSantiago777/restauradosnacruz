@@ -8,11 +8,12 @@ informa os próprios domínios, e o HTTPS (Let's Encrypt) sai sozinho.
                         ┌──────────── servidor ─────────────────────────────┐
  restauradosnacruz.com  │  proxy (Caddy, 80/443)                            │
  store.  galeria.  ───▶ │     ├─▶ tramitai                                  │
- painel.                │     ├─▶ santosesantiago                           │
+ painel.  formacoes. │     ├─▶ santosesantiago                           │
                         │     └─▶ restauradosnacruz-web (Caddy interno)     │
-                        │            ├─ site React (os 4 subdomínios)       │
+                        │            ├─ site React (os 5 subdomínios)       │
                         │            ├─ /api, /admin ─▶ api (Django)        │
-                        │            └─ /media (fotos) ◀─ volume            │
+                        │            ├─ /media (fotos) ◀─ volume            │
+                        │            └─ vídeos/PDFs das formações ◀─ volume │
                         │                         api ─▶ db (Postgres 16)   │
                         └───────────────────────────────────────────────────┘
 ```
@@ -30,6 +31,7 @@ Crie registros **A** apontando para o **IP do servidor** (o mesmo IP do Tramitai
 | A    | `store`   | IP do servidor  |
 | A    | `galeria` | IP do servidor  |
 | A    | `painel`  | IP do servidor  |
+| A    | `formacoes` | IP do servidor |
 
 A propagação pode levar de alguns minutos a algumas horas. Para conferir, rode
 `nslookup store.restauradosnacruz.com`: a resposta tem que ser o IP do servidor.
@@ -104,6 +106,7 @@ Com o DNS propagado, o HTTPS sai sozinho (até 1–2 min no primeiro acesso):
 - https://store.restauradosnacruz.com
 - https://galeria.restauradosnacruz.com
 - https://painel.restauradosnacruz.com
+- https://formacoes.restauradosnacruz.com (área de membros)
 
 Se a porta 8090 não abrir de fora e o firewall estiver ativo, rode `ufw allow 8090/tcp`. Isso só é
 necessário para o teste por IP, porque os domínios usam 80/443.
@@ -116,6 +119,14 @@ necessário para o teste por IP, porque os domínios usam 80/443.
 3. Mais gente da equipe: em `https://painel.restauradosnacruz.com/admin/` → Usuários → Adicionar.
    Marque **"Membro da equipe"** para a pessoa conseguir entrar no painel.
    (Também funciona `https://restauradosnacruz.com/admin/`.)
+4. **Formações**: crie a formação, depois as aulas (envie o vídeo ou cole um link do YouTube/Vimeo)
+   e os materiais (PDFs, apostilas…). Só aparece para os membros quando estiver marcada como publicada.
+5. **Membros**: cadastre quem pode entrar em `formacoes.`. A pessoa recebe a senha inicial
+   (`SENHA_PADRAO_MEMBROS` do `.env`, ou uma aleatória) e é obrigada a criar a própria no primeiro acesso.
+   Esqueceu a senha? Em Membros → **Link de nova senha**: vale 3 dias e uma vez só. Mande pelo WhatsApp.
+
+> Vídeos: prefira MP4 (H.264). O limite de envio é 4 GB por arquivo. Muitos vídeos longos enchem o
+> disco do servidor (confira com `df -h`). Nesse caso, suba no YouTube como **não listado** e cole o link.
 
 ---
 
@@ -129,7 +140,7 @@ necessário para o teste por IP, porque os domínios usam 80/443.
 | Reiniciar | `docker compose restart` |
 | Criar outro usuário master | `docker compose exec api python manage.py createsuperuser` |
 | Trocar a senha de alguém | `docker compose exec api python manage.py changepassword NOME` |
-| Backup (banco + fotos) | `./backup.sh` → pasta `backups/` |
+| Backup (banco + fotos + vídeos) | `./backup.sh` → pasta `backups/` (sem os vídeos: `SEM_VIDEOS=1 ./backup.sh`) |
 | Backup automático todo dia às 3h | `(crontab -l; echo "0 3 * * * /root/restauradosnacruz/backup.sh >/dev/null 2>&1") \| crontab -` |
 
 ### Restaurar um backup
@@ -137,11 +148,18 @@ necessário para o teste por IP, porque os domínios usam 80/443.
 ```bash
 gunzip -c backups/PASTA/banco.sql.gz | docker compose exec -T db psql -U restaurados restaurados
 docker compose exec -T api tar xzf - -C /data < backups/PASTA/media.tar.gz
+docker compose exec -T api tar xf - -C /data < backups/PASTA/privado.tar
 ```
 
 ### Trocar o WhatsApp da store depois
 
 Edite `WHATSAPP_LOJA` no `.env` (`nano .env`) e rode `docker compose up -d`.
+
+### Senha inicial dos membros (formações)
+
+Edite (ou acrescente) `SENHA_PADRAO_MEMBROS=...` no `.env` e rode `docker compose up -d`.
+Vale para quem for cadastrado (ou voltar para a senha provisória) dali em diante.
+Deixe vazio para gerar uma senha diferente por pessoa.
 
 ---
 
